@@ -29,6 +29,7 @@ import android.widget.LinearLayout
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.loadingindicator.LoadingIndicator
@@ -124,13 +125,6 @@ class PinFragment : Fragment() {
     private var pinCode = ""
 
     /**
-     * 应用的 PIN 码。
-     */
-    private val appPIN by lazy {
-        UnlockActivity.appPassword
-    }
-
-    /**
      * 指示器容器
      */
     private val loadingIndicatorContainer by lazy {
@@ -189,6 +183,16 @@ class PinFragment : Fragment() {
         initButton()
         setInputPasswordAttr()
         refreshPinCode()
+    }
+
+    /**
+     * 获取 PIN 码
+     *
+     * @return PIN
+     */
+    private fun getAppPIN(): String {
+        return PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .getString("app_password", "") ?: ""
     }
 
     /**
@@ -260,7 +264,7 @@ class PinFragment : Fragment() {
         btnConfirm.setOnClickListener {
             val right = HashUtil.hashSHA256(
                 binding.inputPasswordContainer.inputPassword.text.toString()
-            ) == appPIN
+            ) == getAppPIN()
 
             if (right) {
                 val isBackgroundResume = requireActivity().intent.getBooleanExtra("lock", false)

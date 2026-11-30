@@ -56,11 +56,9 @@ class PasswordFragment : Fragment() {
         FragmentPasswordBinding.inflate(layoutInflater)
     }
 
-    private var sharedPreferences: SharedPreferences? = null
-    private val appPassword by lazy {
-        UnlockActivity.appPassword
+    private val sharedPreferences by lazy {
+        PreferenceManager.getDefaultSharedPreferences(requireContext())
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -106,24 +104,16 @@ class PasswordFragment : Fragment() {
      * 初始化数据
      */
     private fun initData() {
-        initSharePreference()
-        getAppPassword()
         // changeButtonState()
         unlock()
     }
 
     /**
-     * 初始化 [sharedPreferences]
-     */
-    private fun initSharePreference() {
-        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(requireContext())
-    }
-
-    /**
      * 获取应用密码
      */
-    private fun getAppPassword() {
-
+    private fun getAppPassword(): String {
+        return PreferenceManager.getDefaultSharedPreferences(requireContext())
+            .getString("app_password", "") ?: ""
     }
 
     /**
@@ -156,7 +146,7 @@ class PasswordFragment : Fragment() {
             // 输入的密码
             val inputPassword = binding.passwordLayout.inputPassword.text.toString()
             // 输入的密码与正确的密码对比
-            val right = HashUtil.hashSHA256(inputPassword) == appPassword
+            val right = HashUtil.hashSHA256(inputPassword) == getAppPassword()
 
             if (!right) {
                 binding.passwordLayout.inputPasswordLayout.error =

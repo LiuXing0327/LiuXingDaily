@@ -1,6 +1,5 @@
 package com.liuxing.daily.ui.lock
 
-import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -10,7 +9,6 @@ import androidx.navigation.findNavController
 import androidx.preference.PreferenceManager
 import com.liuxing.daily.R
 import com.liuxing.daily.databinding.ActivityUnlockBinding
-import com.liuxing.daily.ui.lock.UnlockActivity.Companion.sharedPreferences
 import com.liuxing.daily.ui.settings.SettingsConst
 import com.liuxing.daily.util.ThemeUtil
 
@@ -18,16 +16,12 @@ class UnlockActivity : AppCompatActivity() {
 
     private lateinit var unlockBinding: ActivityUnlockBinding
 
-    val appLockIndex by lazy {
-        sharedPreferences?.getInt(SettingsConst.APP_LOCK_OPTIONS_INDEX_KEY, 0)
+    private val sharedPreferences by lazy {
+        PreferenceManager.getDefaultSharedPreferences(this)
     }
 
-    companion object {
-        private var sharedPreferences: SharedPreferences? = null
-        val appPassword by lazy {
-            sharedPreferences?.getString("app_password", "").toString()
-        }
-    }
+    private val appLockIndex: Int
+        get() = sharedPreferences.getInt(SettingsConst.APP_LOCK_OPTIONS_INDEX_KEY, 0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,21 +34,6 @@ class UnlockActivity : AppCompatActivity() {
                     v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
                     insets
         }
-        initData()
-    }
-
-    /**
-     * 初始化数据
-     */
-    private fun initData() {
-        initSharePreference()
-    }
-
-    /**
-     * 初始化 [sharedPreferences]
-     */
-    private fun initSharePreference() {
-        sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
     }
 
     override fun onStart() {
