@@ -2,21 +2,24 @@ import com.android.build.api.dsl.ApplicationExtension
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.jetbrains.kotlin.compose)
     alias(libs.plugins.ksp)
 }
 
 configure<ApplicationExtension> {
     namespace = "com.liuxing.daily"
-    compileSdk = 37
+    compileSdk {
+        version = release(37){
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.liuxing.daily"
         minSdk = 26
         targetSdk = 37
-        versionCode = 30
-        versionName = "3.1.0"
+        versionCode = 31
+        versionName = "3.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

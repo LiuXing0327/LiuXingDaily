@@ -59,6 +59,9 @@
     <string name="sunny">晴天</string>
     <string name="add_image">添加图片</string>
     <string name="author_name">作者：流星</string>
+    <string name="about_author_description">正努力做到更好</string>
+    <string name="group_notice_title">注意事项</string>
+    <string name="group_notice_message">在加入交流群之前，请注意以下事项：\n1、请遵守群规，文明交流。\n2、不要分享个人隐私。\n3、若有疑问请联系群主或管理员。</string>
     <string name="current_version">当前版本：%1$s</string>
     <string name="qq_920994447">QQ群：920994447</string>
     <string name="a_href_a"><![CDATA[<a href=\'%1$s\'>开源地址：%2$s</a>]]></string>

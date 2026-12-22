@@ -28,6 +28,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -52,15 +53,21 @@ class WallpaperActivity : QRXActivity() {
         PreferenceManager.getDefaultSharedPreferences(this)
     }
 
+    private var selectedBuiltInResId by mutableIntStateOf(0)
+
     private val pickMedia = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
             saveWallpaper(uri)
+            selectedBuiltInResId = 0
+            sharedPreferences.edit { putInt("selected_builtin_wallpaper_res", 0) }
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        selectedBuiltInResId = sharedPreferences.getInt("selected_builtin_wallpaper_res", 0)
 
         setContent {
             initCompose()
@@ -75,9 +82,6 @@ class WallpaperActivity : QRXActivity() {
                 var wallpaperAlpha by remember { mutableFloatStateOf(safeWallpaperAlpha) }
                 var cardAlpha by remember {
                     mutableFloatStateOf(sharedPreferences.getFloat(ConstUtil.CARD_ALPHA_KEY, 0.7f))
-                }
-                var selectedBuiltInResId by remember {
-                    mutableStateOf(sharedPreferences.getInt("selected_builtin_wallpaper_res", 0))
                 }
 
                 val updateWallpaperState = { newBitmap: Bitmap? ->
