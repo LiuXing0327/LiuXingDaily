@@ -24,6 +24,7 @@ import com.liuxing.daily.ui.updatelog.UpdateLogActivity
 import com.liuxing.daily.util.CopyUtil
 import com.liuxing.daily.util.IntentUtil
 import com.liuxing.daily.util.SnackbarUtil
+import com.liuxing.daily.util.ThemeUtil
 import com.liuxing.daily.util.VersionUtil
 
 
@@ -42,6 +43,7 @@ class AboutActivity : QRXActivity() {
                     insets
                 }*/
         //  initData()
+        ThemeUtil.applyTheme(this)
         enableEdgeToEdge()
         setContent {
 
@@ -69,8 +71,8 @@ class AboutActivity : QRXActivity() {
                     onBack = ::finish,
                     {
                         MaterialAlertDialogBuilder(this).apply {
-                            setTitle("注意事项")
-                            setMessage("在加入交流群之前，请注意以下事项：\n1、请遵守群规，文明交流。\n2、不要分享个人隐私。\n3、若有疑问请联系群主或管理员。")
+                            setTitle(getString(R.string.group_notice_title))
+                            setMessage(getString(R.string.group_notice_message))
                             setPositiveButton(
                                 getString(R.string.sure)
                             ) { _, _ -> joinQQGroup("5XhiuTnwUF3YfNpZauGW2ZItbLnuZ2Xs") }

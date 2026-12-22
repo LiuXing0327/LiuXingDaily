@@ -197,7 +197,7 @@ fun AboutScreen(
                 data = ListItemData(
                     icon = Icons.Outlined.AccountCircle,
                     title = stringResource(R.string.author_name),
-                    supportingText = "正努力做到更好",
+                    supportingText = stringResource(R.string.about_author_description),
                     index = 0,
                     count = ABOUT_ITEM_COUNT
                 ),

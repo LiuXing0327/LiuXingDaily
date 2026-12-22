@@ -58,6 +58,9 @@
     <string name="sunny">Sunny</string>
     <string name="add_image">Add Image</string>
     <string name="author_name">Author: LiuXing</string>
+    <string name="about_author_description">Striving to improve</string>
+    <string name="group_notice_title">Guidelines</string>
+    <string name="group_notice_message">Before joining the group, please note:\n1. Follow the group rules and be respectful.\n2. Do not share personal information.\n3. Contact the group owner or moderators if you have questions.</string>
     <string name="current_version">Current version: %1$s</string>
     <string name="qq_920994447">QQ Group: 920994447</string>
     <string name="a_href_a"><![CDATA[<a href=\'%1$s\'>Source Code：%2$s</a>]]></string>
